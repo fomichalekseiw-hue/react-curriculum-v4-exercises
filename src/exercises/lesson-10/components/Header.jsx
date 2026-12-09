@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
+import { BASE } from '../paths.js';
 
 export default function Header({ user }) {
   // Active link styling helper
@@ -15,6 +16,17 @@ export default function Header({ user }) {
       <h1 style={{ margin: 0 }}>Lesson 10 Routing Demo</h1>
 
       <nav style={{ display: 'flex', gap: 12, marginTop: 8 }}>
+        <NavLink to={BASE} end style={navLinkStyles}>
+          Home
+        </NavLink>
+        <NavLink to={`${BASE}/checkout`} style={navLinkStyles}>
+          Checkout
+        </NavLink>
+        {user.isLoggedIn && (
+          <NavLink to={`${BASE}/account`} style={navLinkStyles}>
+            Account
+          </NavLink>
+        )}
         <a
           href="https://developer.mozilla.org/en-US/docs/Web/API/History_API"
           target="_blank"

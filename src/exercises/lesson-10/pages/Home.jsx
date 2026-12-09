@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BASE } from '../paths.js';
 
 export default function Home({ products }) {
   return (
@@ -41,6 +42,7 @@ export default function Home({ products }) {
             <p style={{ margin: 0 }}>
               <strong>${p.price.toFixed(2)}</strong>
             </p>
+            <Link to={`${BASE}/products/${p.id}`}>View details</Link>
           </article>
         ))}
       </div>

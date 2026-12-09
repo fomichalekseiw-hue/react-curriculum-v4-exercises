@@ -1,11 +1,16 @@
 import { useNavigate } from 'react-router-dom';
+import { BASE } from '../paths.js';
 
 export default function Checkout() {
-  const navigate = null;
+  const navigate = useNavigate();
 
-  function handleGoHome() {}
+  function handleGoHome() {
+    navigate(BASE);
+  }
 
-  function handleBack() {}
+  function handleBack() {
+    navigate(-1);
+  }
 
   return (
     <section>
